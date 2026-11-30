@@ -1,14 +1,23 @@
 // vite.config.js
 import { defineConfig } from "vite";
+import { createRequire } from "node:module";
 import virtualIndex from "@ui5/webcomponents-tools/lib/dev-server/virtual-index-html-plugin.js";
 import { checker } from "vite-plugin-checker";
 import istanbul from "vite-plugin-istanbul";
 
+const require = createRequire(import.meta.url);
 const ASSET_URL = process.env.ASSET_URL || "";
 
 export default defineConfig(async () => {
 	const data = await virtualIndex();
 	return {
+		resolve: {
+			alias: {
+				// Cypress 16 ships @cypress/mount-utils inside its own package instead of
+				// publishing it separately. Point the bare import to the bundled copy.
+				"@cypress/mount-utils": require.resolve("cypress/mount-utils"),
+			},
+		},
 		build: {
 			sourcemap: true,
 			emptyOutDir: false,

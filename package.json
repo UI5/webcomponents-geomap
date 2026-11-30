@@ -55,9 +55,10 @@
     "terra-draw-maplibre-gl-adapter": "^1.4.1"
   },
   "devDependencies": {
+    "esbuild": "^0.28.0",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@cypress/code-coverage": "^3.13.10",
+    "@cypress/code-coverage": "^4.1.3",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",
@@ -67,8 +68,8 @@
     "@types/geojson": "^7946.0.14",
     "@ui5/webcomponents-tools": "2.6.2",
     "conventional-changelog-conventionalcommits": "^8.0.0",
-    "cypress": "^13.9.0",
-    "cypress-ct-lit": "^0.4.1",
+    "cypress": "^16.4.0",
+    "cypress-ct-lit": "^1.0.0",
     "eslint-plugin-cypress": "^3.3.0",
     "husky": "^9.1.7",
     "junit-report-merger": "^9.0.4",
@@ -110,6 +111,7 @@
   },
   "overrides": {
     "lit-html": "3.3.1",
+    "vite": "^8.4.0",
     "semantic-release": {
       "@semantic-release/npm": "$@semantic-release/npm"
     }

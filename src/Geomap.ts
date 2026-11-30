@@ -45,7 +45,14 @@ import type GeomapSpot from "./GeomapSpot.js";
 import type GeomapSelectionControl from "./GeomapSelectionControl.js";
 import { PulseAnimationUtil } from "./utils/PulseAnimationUtil.js";
 
-const workerUrl = new URL("./generated/maplibre-gl-worker.js", import.meta.url);
+let workerUrl: URL;
+try {
+	workerUrl = new URL("./generated/maplibre-gl-worker.js", import.meta.url);
+} catch {
+	// import.meta.url may be "*" in test environments (e.g. Cypress + Chromium 158)
+	// where URL construction fails. createMap() will fall through to the bridge path.
+	workerUrl = new URL("http://localhost/generated/maplibre-gl-worker.js");
+}
 
 type mapElementCoordsType = LngLatLike & {
 	item?: any;
@@ -95,6 +102,10 @@ type MapMouseMoveEventDetail = {
 type MapContextmenuEventDetail = {
 	lng: number;
 	lat: number;
+}
+
+type MapErrorEventDetail = {
+	error: Error;
 }
 
 const restrictedAreaProperties = [
@@ -232,7 +243,7 @@ class Geomap extends UI5Element {
 		"map-load": void;
 		"map-render": void;
 		"map-bounds-change": void;
-		"map-error": void;
+		"map-error": MapErrorEventDetail;
 		"selection-set": { feature: GeoJSONFeature };
 	}
 	/**
@@ -863,7 +874,7 @@ class Geomap extends UI5Element {
 		});
 
 		this.map.on("error", (e: any) => {
-			if (!this.fireDecoratorEvent("map-error")) {
+			if (!this.fireDecoratorEvent("map-error", { error: e.error })) {
 				e.preventDefault();
 			}
 		});

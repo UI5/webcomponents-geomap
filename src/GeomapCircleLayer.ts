@@ -29,7 +29,7 @@ class GeomapCircleLayer extends GeomapLayer {
 	* @public
 	*/
 	@geomapProperty({ converter: GeomapFloat, type: Number, paint: "circle-radius" })
-	radius = "";
+	radius?: number | null = undefined;
 	/**
 	* Describes the fill color of the circle.
 	* @default "black"

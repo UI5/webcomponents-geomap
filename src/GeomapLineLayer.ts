@@ -34,7 +34,7 @@ class GeomapLineLayer extends GeomapLayer {
 	* @public
 	*/
 	@geomapProperty({ converter: GeomapFloat, type: Number, paint: "line-opacity" })
-	opacity = "";
+	opacity?: number | null = undefined;
 
 	/**
 	* @override
