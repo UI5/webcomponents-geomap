@@ -186,13 +186,19 @@ describe("GeomapFullscreenControlWrapper", () => {
 				const isIPhone = /iPhone/i.test(navigator.userAgent);
 
 				const spyTogglePseudoFullScreen = cy.stub(wrapper, "_togglePseudoFullScreen");
+				// Stub the real Fullscreen API so super._requestFullscreen() does not reject
+				// asynchronously in headless browsers ("Permissions check failed"), which would
+				// surface as an unhandled promise rejection and fail the test on CI.
+				const requestFullscreenStub = cy.stub().resolves();
+				wrapper._container.requestFullscreen = requestFullscreenStub;
 
 				// Act
 				wrapper._requestFullscreen();
 
-				// Assert - on non-iPhone, _togglePseudoFullScreen should NOT be called directly
-				// (it may be called by super if fullscreen API fails, but not by our override)
+				// Assert - on non-iPhone, our override must delegate to super, which in turn
+				// calls the real Fullscreen API (now stubbed) — not _togglePseudoFullScreen.
 				if (!isIPhone) {
+					expect(requestFullscreenStub.callCount).to.equal(1);
 					expect(spyTogglePseudoFullScreen.callCount).to.equal(0);
 				}
 			});
@@ -236,12 +242,24 @@ describe("GeomapFullscreenControlWrapper", () => {
 				wrapper._container.classList.remove("maplibregl-pseudo-fullscreen");
 
 				const spyTogglePseudoFullScreen = cy.stub(wrapper, "_togglePseudoFullScreen");
+				// Stub document.exitFullscreen so super._exitFullscreen() does not reject
+				// with "Document not active" in test runners, which would surface as an
+				// unhandled promise rejection and fail the test on CI.
+				const originalExitFullscreen = document.exitFullscreen;
+				const exitFullscreenStub = cy.stub().resolves();
+				document.exitFullscreen = exitFullscreenStub;
 
-				// Act
-				wrapper._exitFullscreen();
+				try {
+					// Act
+					wrapper._exitFullscreen();
 
-				// Assert - should NOT call _togglePseudoFullScreen directly
-				expect(spyTogglePseudoFullScreen.callCount).to.equal(0);
+					// Assert - super.* must be invoked (real exitFullscreen stubbed),
+					// and our override must not fall through to _togglePseudoFullScreen.
+					expect(exitFullscreenStub.callCount).to.equal(1);
+					expect(spyTogglePseudoFullScreen.callCount).to.equal(0);
+				} finally {
+					document.exitFullscreen = originalExitFullscreen;
+				}
 			});
 		});
 	});
