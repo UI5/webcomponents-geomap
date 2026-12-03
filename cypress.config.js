@@ -1,7 +1,7 @@
 import cypressConfig from "@ui5/webcomponents-tools/components-package/cypress.config.js";
 import path from "path";
 import { fileURLToPath } from "node:url";
-import task from "@cypress/code-coverage/task.js";
+import task from "@cypress/code-coverage/task";
 import viteConfig from "./config/vite.config.js"
 
 const __filename = fileURLToPath(import.meta.url);

@@ -42,7 +42,7 @@ class GeomapFillLayer extends GeomapLayer {
 	* @public
 	*/
 	@geomapProperty({ converter: GeomapFloat, type: Number, paint: "fill-opacity" })
-	opacity = "";
+	opacity?: number | null = undefined;
 
 	/**
 	* @override
