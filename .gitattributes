@@ -1,0 +1,2 @@
+# Keep repository metadata (PSC SLC-43) out of GitHub release source archives
+/.sap export-ignore
