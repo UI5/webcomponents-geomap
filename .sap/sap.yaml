@@ -1,0 +1,53 @@
+# SAP Software Metadata (Product Standard SLC-43 "SAP Software Metadata Unification")
+# Schema: sap-metadata repository, schema version 1.0.0
+#
+# This file is repository metadata for internal compliance tooling only and is
+# NOT part of any deliverable:
+#   - npm: excluded via the "files" whitelist in package.json
+#   - GitHub Pages: only website/build is uploaded (.github/workflows/pages.yaml)
+#
+# Values marked TBD must be clarified with DM/PO before this file is considered
+# compliant. A file containing TBD values will not pass schema validation.
+
+schemaVersion: v1
+kind: com.sap/SAPMetadata
+metadata:
+  version: 1.0.0
+  # Unique identifier of the repository content entity
+  identifier: webcomponents-geomap
+  # Description of the development and its domain
+  description: Geomap Web Component for visualizing geospatial data based on UI5 Web Components
+
+# PPMS Software Component Version Object Number.
+# Taken from the SW360 / FOSS entry "UI5/webcomponents-geomap 0.1.0" (PPMS Object Number).
+# TBD: confirm with DM/PO that this is the SCV object number (not only the FOSS
+# component object number) and that it resolves in PPMS / Sirius.
+# Quoted on purpose: 20 digits exceed 64-bit integer range in many YAML parsers.
+ppmsScvObj: "73555000106100461812"
+
+# Single-repository library (no multi-repo topology, no provisioned service).
+# TBD: confirm whether an ORD system namespace / workspace applies; otherwise remove.
+systemNamespace: TBD
+workspaceName: TBD
+
+# Parallel identifiers for this repository content
+correlationIDs:
+  - reference: "https://github.com/UI5/webcomponents-geomap"
+  - reference: "npm://@ui5/webcomponents-geomap"
+  - refID: "SW360-7843d4ebadbe4866bc4e09e21550df32"
+
+# Fields that optimize automated compliance applicability checks.
+# TBD: all values below to be confirmed with DM/PO.
+categorization:
+  # Allowed: sirius, hycom
+  complianceManagement:
+    - TBD
+  # Allowed: release, beta, maintenance, sunset
+  lifecyclePhase:
+    - TBD
+  # Allowed: commercialized, nonCommercial, customDevelopment, vendorBrandedReseller, nonProductive
+  commercialization:
+    - TBD
+  # Allowed: cloud, mobile, onPremise, partnerManagedCloud
+  deliveryMode:
+    - TBD
